@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -8,9 +9,7 @@ describe("SafeSwarm SAR Dashboard", () => {
     render(<App />);
     expect(screen.getByText(/SafeSwarm SAR/i)).toBeInTheDocument();
     expect(screen.getByText(/River Flood/i)).toBeInTheDocument();
-    expect(screen.getByText(/Cyclone/i)).toBeInTheDocument();
-  });
-
+    expect(screen.getByText(/Cyclone/i)).toBeInTheDocument()
   it("displays triage priority levels", () => {
     render(<App />);
     expect(screen.getByText(/P0/i)).toBeInTheDocument();
